@@ -1,17 +1,18 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	5.14.0-70.17.1.el9_0
 %define kpatch_ver	0.9.6
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2106306
+Source100: CVE-2022-34918.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -187,5 +188,8 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Wed Sep 07 2022 Yannick Cote <ycote@redhat.com> [1-1.el9_0]
+- kernel: heap overflow in nft_set_elem_init() [2106306] {CVE-2022-34918}
+
 * Wed Jun 29 2022 Yannick Cote <ycote@redhat.com> [0-0.el9]
 - An empty patch to subscribe to kpatch stream for kernel-5.14.0-70.17.1.el9_0 [2100132]
