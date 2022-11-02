@@ -6,13 +6,16 @@
 %define kernel_ver	5.14.0-70.17.1.el9_0
 %define kpatch_ver	0.9.6
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
 #
 # https://bugzilla.redhat.com/2106306
 Source100: CVE-2022-34918.patch
+#
+# https://bugzilla.redhat.com/2118959
+Source101: CVE-2022-2585.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -188,6 +191,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Oct 17 2022 Yannick Cote <ycote@redhat.com> [1-3.el9_0]
+- kernel: posix cpu timer use-after-free may lead to local privilege escalation [2118959] {CVE-2022-2585}
+
 * Wed Sep 07 2022 Yannick Cote <ycote@redhat.com> [1-1.el9_0]
 - kernel: heap overflow in nft_set_elem_init() [2106306] {CVE-2022-34918}
 
